@@ -1,0 +1,158 @@
+<div class="card mb-5">
+  <div class="card-body">
+    <p class="alert alert-info text-center">Product FeedBack Form</p>
+    <form #reviewform="ngForm" (ngSubmit)="onsubmtReview()">
+      <div class="form-group">
+        <label for="customerName">Customer Name*</label>
+        <input
+          name="customerName"
+          type="text"
+          class="form-control"
+          ngModel
+          #customerName="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          minlength="8"
+          maxlength="20"
+          id="customerName"
+        />
+        <strong
+          *ngIf="customerName.touched && customerName.hasError('required')"
+          class="text-danger"
+        >
+          Customer name is required...</strong
+        >
+        <ng-container *ngIf="customerName.dirty">
+          <strong *ngIf="customerName.hasError('pattern')" class="text-danger">
+            Enter valid name..!</strong
+          >
+          <strong
+            *ngIf="customerName.hasError('minlength')"
+            class="text-danger"
+          >
+            customerName name should be
+            {{ customerName.errors?.["minlength"].requiredLength }} and actual
+            length is
+            {{ customerName.errors?.["minlength"].actualLength }}</strong
+          >
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="productName">Product Name*</label>
+        <input
+          name="productName"
+          type="text"
+          class="form-control"
+          ngModel
+          #productName="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          minlength="8"
+          maxlength="20"
+        />
+        <strong
+          *ngIf="productName.touched && productName.hasError('required')"
+          class="text-danger"
+        >
+          Product name is required...</strong
+        >
+        <ng-container *ngIf="productName.dirty">
+          <strong *ngIf="productName.hasError('pattern')" class="text-danger">
+            Enter valid name..!</strong
+          >
+          <strong *ngIf="productName.hasError('minlength')" class="text-danger">
+            product name should be
+            {{ productName.errors?.["minlength"].requiredLength }} and actual
+            length is
+            {{ productName.errors?.["minlength"].actualLength }}</strong
+          >
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="rating">Rating*</label>
+        <select
+          name="rating"
+          id="rating"
+          ngModel
+          #rating="ngModel"
+          class="form-control"
+          required
+        >
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <strong
+          *ngIf="rating.touched && rating.hasError('required')"
+          class="text-danger"
+          >Give rating..!</strong
+        >
+      </div>
+      <div class="form-group">
+        <label for="reviewTitle">Review Title*</label>
+        <input
+          name="reviewTitle"
+          type="text"
+          class="form-control"
+          ngModel
+          #reviewTitle="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          minlength="5"
+          maxlength="20"
+          id="reviewTitle"
+        />
+        <strong
+          *ngIf="reviewTitle.touched && reviewTitle.hasError('required')"
+          class="text-danger"
+        >
+          reviewTitle is required...</strong
+        >
+        <ng-container *ngIf="reviewTitle.dirty">
+          <strong *ngIf="reviewTitle.hasError('pattern')" class="text-danger">
+            Enter valid name..!</strong
+          >
+          <strong *ngIf="reviewTitle.hasError('minlength')" class="text-danger">
+            reviewTitle should be
+            {{ reviewTitle.errors?.["minlength"].requiredLength }} and actual
+            length is
+            {{ reviewTitle.errors?.["minlength"].actualLength }}</strong
+          >
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="description">Review Description*</label>
+        <input
+          name="description"
+          type="text"
+          class="form-control"
+          ngModel
+          #description="ngModel"
+          required
+          minlength="30"
+          maxlength="40"
+          id="description"
+        />
+        <strong
+          *ngIf="description.touched && description.hasError('required')"
+          class="text-danger"
+        >
+          description is required...</strong
+        >
+        <ng-container *ngIf="description.dirty">
+          <strong *ngIf="description.hasError('minlength')" class="text-danger">
+            description should be
+            {{ description.errors?.["minlength"].requiredLength }} and actual
+            length is
+            {{ description.errors?.["minlength"].actualLength }}</strong
+          >
+        </ng-container>
+      </div>
+      <button class="btn btn-info btn-block" type="submit">
+        Submit Review
+      </button>
+    </form>
+  </div>
+</div>

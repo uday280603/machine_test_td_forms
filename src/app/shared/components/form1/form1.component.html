@@ -1,0 +1,174 @@
+<div class="card mb-5">
+  <div class="card-body">
+    <form #studenRegistrationForm="ngForm" (ngSubmit)="onRegisterStudetn()">
+      <p class="alert alert-success text-center">Student Form</p>
+      <div class="form-group">
+        <label for="fullName">Full Name*</label>
+        <input
+          name="fullName"
+          type="text"
+          class="form-control"
+          ngModel
+          #fullName="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          minlength="8"
+          maxlength="20"
+        />
+        <strong
+          *ngIf="fullName.touched && fullName.hasError('required')"
+          class="text-danger"
+        >
+          Fullname is required...</strong
+        >
+        <ng-container *ngIf="fullName.dirty">
+          <strong *ngIf="fullName.hasError('pattern')" class="text-danger">
+            Enter valid name..!</strong
+          >
+          <strong *ngIf="fullName.hasError('minlength')" class="text-danger">
+            full name should be
+            {{ fullName.errors?.["minlength"].requiredLength }} and actual
+            length is {{ fullName.errors?.["minlength"].actualLength }}</strong
+          >
+          <strong *ngIf="fullName.hasError('pattern')" class="text-danger">
+            Enter valid name..!</strong
+          >
+          <strong *ngIf="fullName.hasError('maxlength')" class="text-danger">
+            Maximum length is
+            {{ fullName.errors?.["maxlength"].requiredLength }} adn the expected
+            length is {{ fullName.errors?.["minlength"].actualLength }}
+          </strong>
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="email">Email*</label>
+        <input
+          name="email"
+          type="text"
+          class="form-control"
+          ngModel
+          #email="ngModel"
+          required
+          pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,100}$"
+        />
+
+        <strong
+          *ngIf="email.touched && email.hasError('required')"
+          class="text-danger"
+          >Email is required field..!</strong
+        >
+        <strong
+          *ngIf="email.dirty && email.hasError('pattern')"
+          class="text-danger"
+        >
+          Please enter a valid email address (example: ronak@gmail.com).</strong
+        >
+      </div>
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number*</label>
+        <input
+          name="phoneNumber"
+          type="text"
+          class="form-control"
+          ngModel
+          #phoneNumber="ngModel"
+          required
+          pattern="^[0-9]+$"
+          minlength="10"
+          maxlength="10"
+        />
+        <strong
+          *ngIf="phoneNumber.touched && phoneNumber.hasError('required')"
+          class="text-danger"
+          >Phone number is required..!!</strong
+        >
+
+        <ng-container *ngIf="phoneNumber.dirty">
+          <strong *ngIf="phoneNumber.hasError('pattern')" class="text-danger"
+            >Enter valid phone number..!!</strong
+          >
+          <strong *ngIf="phoneNumber.hasError('minlength')" class="text-danger"
+            >phone number should be
+            {{ phoneNumber.errors?.["minlength"].requiredLength }} and actual
+            length is {{ phoneNumber.errors?.["minlength"].actualLength }}
+          </strong>
+        </ng-container>
+      </div>
+      <div class="form-group d-flex">
+        <label>Gender*</label>
+        <div *ngFor="let gender of genderArr">
+          <input
+            [(ngModel)]="defultGender"
+            type="radio"
+            name="gender"
+            #genders="ngModel"
+            [value]="gender"
+            ngModel
+            required
+          />
+          {{ gender }}
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="courses">Course*</label>
+        <select
+          id="courses"
+          ngModel
+          name="course"
+          #courses="ngModel"
+          class="form-control"
+          required
+        >
+          <option [value]="course" *ngFor="let course of courseArr">
+            {{ course }}
+          </option>
+        </select>
+        <strong
+          *ngIf="courses.touched && courses.hasError('required')"
+          class="text-danger"
+          >Select course..!</strong
+        >
+      </div>
+      <div class="form-group">
+        <label for="address">Address*</label>
+        <textarea
+        class="form-control"
+          name="address"
+          id="address"
+          ngModel
+          name="address"
+          #address="ngModel"
+             pattern="[a-zA-Z ]*"
+          minlength="30"
+          maxlength="60"
+          required
+        ></textarea>
+        <strong 
+        *ngIf="address.touched && address.hasError('required')"
+        class="text-danger">Enter your address..!</strong>
+        <ng-container *ngIf="address.dirty">
+          <strong
+          *ngIf="address.hasError('minlength')"
+           class="text-danger">
+          Address should have minimum {{address.errors?.['minlength'].requiredLength}}
+          and actual length is {{address.errors?.['minlength'].actualLength}}. 
+          </strong>
+          <strong 
+          *ngIf="address.hasError('pattern')"
+          class="text-danger">
+        Enter valid address don't use numbers and special characters..  
+        </strong>
+        </ng-container>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="term" ngModel name="term" #term="ngModel" required class="form-check-input">
+        <label for="term" class="form-check-label">Accept terms and conditions </label>
+        <strong 
+        *ngIf="term.touched && term.hasError('required')"
+        class="text-danger"
+        >Accept all terms..!</strong>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Register</button>
+    </form>
+  </div>
+</div>
